@@ -1,4 +1,4 @@
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const REFERENCE = Object.freeze({
   os: "Windows 11 Pro", cpu: "Intel Core i5-14600KF",
   gpu: "NVIDIA GeForce RTX 4060 Ti", gpuCount: 1, vramGB: 8,

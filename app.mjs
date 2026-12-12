@@ -1,6 +1,6 @@
 import { categories, hardware, modes } from "./recipes.mjs";
 import { labels } from "./labels.mjs";
-import { readState, searchFor, useDefaults, recommend, manifestFor, guideFor } from "./planner.mjs";
+import { readState, searchFor, useDefaults, recommend, manifestFor, guideFor, eventCounterEnabled } from "./planner.mjs";
 import { DEMO, synthesizeTransition } from "./demo.mjs";
 
 const $ = id => document.getElementById(id);
@@ -246,3 +246,13 @@ window.addEventListener("popstate", () => {
   render(true);
 });
 render();
+
+if (eventCounterEnabled(location)) {
+  const snippet = $("event-counter").content.querySelector("script");
+  const script = element("script");
+  script.defer = snippet.defer;
+  script.dataset.project = snippet.dataset.project;
+  script.src = snippet.src;
+  $("event-counter-disclosure").hidden = false;
+  document.body.append(script);
+}

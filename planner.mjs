@@ -4,6 +4,11 @@ export const DEFAULT = Object.freeze({ category: "image", use: "general", mode: 
 const audioCategories = new Set(["music", "sfx"]);
 const valid = (options, id, fallback) => Object.hasOwn(options, id) ? id : fallback;
 
+export function eventCounterEnabled(url) {
+  return url.origin === "https://wfminerva.github.io" &&
+    (url.pathname === "/8gb-local-ai/" || url.pathname === "/8gb-local-ai/index.html");
+}
+
 export function readState(search = "") {
   const params = new URLSearchParams(search);
   const category = valid(categories, params.get("category"), DEFAULT.category);
