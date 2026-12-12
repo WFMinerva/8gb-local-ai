@@ -125,3 +125,5 @@ legend, .field > span { font-weight: 750; font-size: .86rem; padding: 0; }
 @media (max-width: 410px) {
   .wrap { width: calc(100% - 28px); }
 }
+
+.hardware-link { display: inline-block; font-size: .875rem; margin: 6px 0 12px; }

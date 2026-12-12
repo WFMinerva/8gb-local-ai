@@ -32,7 +32,7 @@
       </div>
       <div class="board" id="reference">
         <div class="board-grid">
-          <div class="board-label"><span class="dot"></span><span>TESTED REFERENCE PC</span></div>
+          <div class="board-label"><span class="dot"></span><span>MY TEST PC</span></div>
           <div class="board-capacity" aria-label="8 GB VRAM">8<span>GB</span></div>
           <div class="board-device">RTX 4060 Ti <span> / </span> 32 GB DDR5</div>
           <div class="board-system">Win 11 Pro <span>·</span> i5-14600KF <span>·</span> NVMe</div>
@@ -52,7 +52,8 @@
           </fieldset>
           <label class="field"><span>Use case</span><select id="use-case"></select></label>
           <label class="field"><span>Intended use</span><select id="use-mode"></select></label>
-          <label class="field"><span>Your Windows PC</span><select id="hardware"></select></label>
+          <label class="field"><span>Your Windows PC</span><select id="hardware" aria-describedby="hardware-reports-link"></select></label>
+          <a class="text-link hardware-link" id="hardware-reports-link" href="#gpu-reports">See Qwen4 reports for other GPUs</a>
           <label class="field" id="duration-field" hidden><span>Clip duration (seconds)</span><input id="duration" type="number" inputmode="decimal" step="any" aria-describedby="duration-help"><small id="duration-help"></small></label>
         </div>
         <div class="results">
@@ -77,6 +78,27 @@
       </div>
       <noscript><p>Enable JavaScript to choose a setup and export it in this browser.</p></noscript>
     </section>
+    <section class="notes" id="gpu-reports" aria-labelledby="gpu-reports-title">
+      <h2 id="gpu-reports-title">Qwen4 on other GPUs</h2>
+      <p>The scores in the finder are from my RTX 4060 Ti 8GB desktop. These linked reports are other people's tests, not results I reproduced. Use them to find a starting setup, not to predict your speed.</p>
+      <div class="notes-grid">
+        <div>
+          <h3>RTX 4060 desktop · 8 GB</h3>
+          <p>32 GB DDR5, RustingStrata, Qwen4-35B-A3B UD-IQ4_XS. The author reported 47–53 tokens/s with about 124K input tokens loaded.</p>
+          <a class="text-link hardware-link" href="https://www.reddit.com/r/Qwen_AI/comments/1ye1o2i/qwen435ba3b_at_256k_context_on_an_8_gb_rtx_4060/">Read the original Reddit test</a>
+        </div>
+        <div>
+          <h3>RTX 4060 Laptop · 8 GB</h3>
+          <p>Ubuntu, 61 GiB RAM, 90 W GPU limit, llama.cpp b12977, Q4_K_M. The author reported 37.2 tokens/s at about 65K input tokens, including 31K reused from cache.</p>
+          <a class="text-link hardware-link" href="https://gist.github.com/akynte/4f252e4a9fa3e152f7351f19c6837fb8">Read the test log and settings</a>
+        </div>
+        <div>
+          <h3>RTX 3060 desktop · 12 GB</h3>
+          <p>RustingStrata 1.5.0, UD-Q5_K_M, no draft decoding. The maintainer reported 67.5 tokens/s in the 8K context row. This was on the 12 GB card, not the 8 GB version.</p>
+          <a class="text-link hardware-link" href="https://github.com/RustingStudio/RustingStrata/releases/tag/v1.5.0">Read the maintainer's benchmark</a>
+        </div>
+      </div>
+    </section>
     <section class="notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Working with one GPU</h2>
       <div class="notes-grid">
@@ -98,7 +120,7 @@
   <footer class="wrap footer">
     <a href="./LICENSE">Site code license</a>
     <div>
-      <div>v1.0.1 · No account required · Exports stay in your browser</div>
+      <div>v1.1.0 · No account required · Exports stay in your browser</div>
       <div id="event-counter-disclosure" hidden>This site uses the Merry Shipmas visitor counter for the event.</div>
     </div>
   </footer>
