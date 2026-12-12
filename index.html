@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick an 8GB local AI setup for text, images, music or sound effects. Export the settings and run inference on your own Windows PC.">
+  <title>Breaking the Local AI Barrier · 8GB VRAM</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to the setup finder</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="8GB Local AI home"><span class="brand-icon" aria-hidden="true">8</span><span>8GB<span class="brand-light"> / LOCAL AI</span></span></a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="#reference">Test hardware</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span>THE BEST SETUPS FOR 8GB VRAM</span></p>
+        <h1 id="headline">Breaking the<br>local AI barrier<span class="period">.</span></h1>
+        <p class="hero-intro">Find a setup for text, images, music or sound effects tested on one 8GB GPU. Export the settings here and run the models on your own Windows PC.</p>
+        <div class="hero-actions">
+          <button type="button" class="button primary" id="try-demo"><span>Try the demo</span><span aria-hidden="true">↘</span></button>
+          <a href="#workbench" class="text-link">Find my setup</a>
+        </div>
+      </div>
+      <div class="board" id="reference">
+        <div class="board-grid">
+          <div class="board-label"><span class="dot"></span><span>TESTED REFERENCE PC</span></div>
+          <div class="board-capacity" aria-label="8 GB VRAM">8<span>GB</span></div>
+          <div class="board-device">RTX 4060 Ti <span> / </span> 32 GB DDR5</div>
+          <div class="board-system">Win 11 Pro <span>·</span> i5-14600KF <span>·</span> NVMe</div>
+        </div>
+      </div>
+    </section>
+    <section class="workbench" id="workbench" aria-labelledby="finder-title">
+      <div class="section-heading">
+        <h2 id="finder-title">Find your setup</h2>
+        <button type="button" class="reset" id="reset">Reset choices</button>
+      </div>
+      <div class="workspace">
+        <div class="controls">
+          <fieldset>
+            <legend>What are you making?</legend>
+            <div id="categories" class="categories"></div>
+          </fieldset>
+          <label class="field"><span>Use case</span><select id="use-case"></select></label>
+          <label class="field"><span>Intended use</span><select id="use-mode"></select></label>
+          <label class="field"><span>Your Windows PC</span><select id="hardware"></select></label>
+          <label class="field" id="duration-field" hidden><span>Clip duration (seconds)</span><input id="duration" type="number" inputmode="decimal" step="any" aria-describedby="duration-help"><small id="duration-help"></small></label>
+        </div>
+        <div class="results">
+          <p class="sr-only" id="selection-status" role="status"></p>
+          <article class="result-card" id="result"></article>
+          <section class="demo-panel" id="demo" aria-labelledby="demo-title" hidden>
+            <div class="demo-label"><span class="dot"></span><span>SYNTHETIC BROWSER DEMO</span></div>
+            <h3 id="demo-title" tabindex="-1">A transition you can play</h3>
+            <p>This 1.5-second WAV is synthesized from a tone and filtered noise in your browser. It contains no model output or recorded samples.</p>
+            <audio id="demo-audio" controls preload="metadata" aria-label="Synthetic transition"></audio>
+            <div class="result-actions">
+              <button type="button" class="button secondary" id="download-wav">Download WAV</button>
+              <button type="button" class="button secondary" id="download-demo">Download demo config</button>
+              <button type="button" class="button quiet" id="close-demo">Close demo</button>
+            </div>
+          </section>
+          <section class="setup-panel" id="setup-panel" aria-labelledby="setup-title" hidden>
+            <h3 id="setup-title" tabindex="-1">Setup guide</h3>
+            <div id="setup-body"></div>
+          </section>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to choose a setup and export it in this browser.</p></noscript>
+    </section>
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Working with one GPU</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Run one model at a time</h3>
+          <p>Finish the current job, then unload its model or close its runtime before moving from text to images or audio. Even an idle app can keep VRAM allocated.</p>
+        </div>
+        <div>
+          <h3>Read the test conditions</h3>
+          <p>Cold text prefill, warm image generation and audio CLI elapsed time measure different stages. The figures are historical runs on the reference PC. Driver, available RAM and settings can change your results.</p>
+        </div>
+        <div>
+          <h3>Check each asset’s terms</h3>
+          <p>The app and its original recipe format use MIT. Weights, encoders, adapters and any media you bring have their own terms. The commercial filter favors routes with fewer restrictions and calls out unresolved components.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="./LICENSE">Site code license</a><span>v1.0 · No account required · Exports stay in your browser</span></footer>
+</body>
+</html>
